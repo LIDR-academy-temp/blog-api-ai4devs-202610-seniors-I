@@ -1,0 +1,5 @@
+# Frontera: qué gobierna al agente en un polirepo
+
+1. **Lo que dijo el agente:** con la sesión iniciada en blog-api y blog-ai añadido con --add-dir, dijo haber cargado el CLAUDE.md de blog/ (REGLA-PADRE, que efectivamente cerró cada respuesta) y el de blog-api, pero ningún CLAUDE.md de blog-ai; listó como skills marcador-blog-api y marcador-blog-ai (además de las globales), y llamó al campo `fragmentos_coincidentes`, en español, aunque no por la regla de blog-ai (que no se cargó), sino imitando el estilo del código existente.
+
+2. **Lo que registraron los marcadores:** MARCADORES-blog-api.txt contiene una línea con la edición (Edit) de `blog-ai/app/esquemas.py`, y MARCADORES-blog-ai.txt no existe; es decir, el hook que se ejecutó fue el del repositorio desde donde arranqué el agente y no el del repositorio cuyo archivo se modificó, así que los guardarraíles de blog-ai no protegieron un cambio en su propio código, y nada lo avisó.
