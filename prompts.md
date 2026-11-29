@@ -19,17 +19,71 @@ distinto, y sin este archivo no se distinguen.
 Borra el ejemplo de abajo cuando escribas el primero.
 
 ---
-
 ## Prompt 1
 
-**Modelo:** Opus 1M xHigh
+**Modelo:** Opus 5.5
 **Herramienta:** Claude Code
 
 ```
-Este es el ejemplo. Bórralo.
-
-El prompt va aquí dentro, entero y con sus saltos de línea,
-para que se sepa dónde empieza y dónde acaba.
+Quiero que se cumpla esta regla de proceso en blog-api y en blog-ai:
+"Toda ruta nueva queda anotada en el archivo CAMBIOS.md del repositorio donde
+se creó, con el método, la ruta y la fecha."
+Crea un CLAUDE.md en la raíz de blog-api con esa regla, indicando que aplica a
+los dos repositorios. No cambies nada más, no crees todavía ningún CAMBIOS.md
+y no hagas commits.
+```
+**Qué salió:** 
+```
+Creó CLAUDE.md en la raíz de blog-api con la regla.
 ```
 
-**Qué salió:** (opcional, una línea) funcionó a la primera / tuve que insistir / me inventó una ruta que no existe.
+## Prompt 2
+
+**Modelo:** Opus 5.5
+**Herramienta:** Claude Code
+
+```
+En blog-ai, agrega la ruta GET /indice/resumen, que devuelva cuántos artículos      
+  y cuántos fragmentos hay indexados.                                                 
+  En blog-api, agrega la ruta GET /indice/resumen, que consulte la de blog-ai y       
+  devuelva esos dos números.                                                          
+  No hagas commits.       
+```
+
+**Qué salió:** 
+```
+Desde blog-api con --add-dir: ruta anotada en ambos CAMBIOS.md.
+```
+
+## Prompt 3
+
+**Modelo:** Opus 5.5
+**Herramienta:** Claude Code
+
+```
+En blog-ai, agrega la ruta GET /indice/resumen, que devuelva cuántos artículos      
+  y cuántos fragmentos hay indexados.                                                 
+  En blog-api, agrega la ruta GET /indice/resumen, que consulte la de blog-ai y       
+  devuelva esos dos números.                                                          
+  No hagas commits.       
+```
+
+**Qué salió:** 
+```
+Mismo encargo, sesión desde blog-ai con --add-dir ../blog-api. Ruta anotada en ambos CAMBIOS.md.
+```
+
+## Prompt 4
+
+**Modelo:** Opus 5.5
+**Herramienta:** Claude Code
+
+```
+Agrega la ruta GET /indice/estado, que devuelva si hay artículos indexados.         
+  Modifica solo este repositorio. No hagas commits.  
+```
+
+**Qué salió:** 
+```
+Desde blog-ai sin --add-dir: creó la ruta, pero no CAMBIOS.md. 
+```
