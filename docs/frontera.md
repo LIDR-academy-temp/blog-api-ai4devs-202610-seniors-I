@@ -1,0 +1,2 @@
+Le pedí al agente que hiciera un hook que dejara un archivo con resultado por cada ejecucion de test en ambos repositorios, y un skill para probar los test.
+El hook deja de funcionar al no incluirse en el commit del otro repositorio ya que no está en el alcance del proyecto blog-api cosa que mostró el agente ejecutado en blog-ai al desconocer el historial de esos cambios, y el archivo extra de configuración generó conflictos de duplicación de configuración con el harness al usar dicho proyecto.
