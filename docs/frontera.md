@@ -1,0 +1,3 @@
+1. Al iniciar la sesión desde blog-api, el agente dijo haber cargado el CLAUDE.md de la carpeta padre blog/ y el de blog-api, pero no el de blog-ai (que comprobé que existe). Dijo tener disponibles las skills marcador-blog-api y marcador-blog-ai, y llamó al campo fragmentos_coincidentes en español no por haber leído la regla de blog-ai, sino por deducirlo del estilo del resto del código.
+
+2. En blog-api/MARCADORES-blog-api.txt quedó registrado el Edit sobre /home/daniel/blog/blog-ai/app/esquemas.py y MARCADORES-blog-ai.txt no existe, lo que indica que el hook se ejecutó desde el repositorio donde inicié la sesión y no desde el repositorio del archivo editado, así que el guardarraíl de blog-ai nunca corrió aunque el cambio fue en su código.
