@@ -22,14 +22,49 @@ Borra el ejemplo de abajo cuando escribas el primero.
 
 ## Prompt 1
 
-**Modelo:** Opus 1M xHigh
+**Modelo:** Sonnet 5.5
 **Herramienta:** Claude Code
 
 ```
-Este es el ejemplo. Bórralo.
+Necesito que crees los siguientes archivos en los repositorios "blog-api" y "blog-ai", sin cambiar nada más. (es de un proyecto polirepo):
 
-El prompt va aquí dentro, entero y con sus saltos de línea,
-para que se sepa dónde empieza y dónde acaba.
+1- Un archivo CLAUDE.md en la raíz de cada uno que contenga:
+en blog-api: este repositorio es el dueño del contenido, y todo archivo nuevo empieza con un comentario que lo indique.
+en blog-ai: los nombres de los campos del contrato público van en español, nunca en inglés.
+
+2- Un hook PostToolUse para las herramientas Write y Edit. Debe añadir una línea a MARCADORES-<repo>.txt en la raíz de su propio repositorio, con la fecha, la herramienta y la ruta del archivo. Usa rutas absolutas.
+
+3- Una skill llamada marcador-blog-api o marcador-blog-ai según corresponda, cuya descripción diga a qué repositorio pertenece.
 ```
 
-**Qué salió:** (opcional, una línea) funcionó a la primera / tuve que insistir / me inventó una ruta que no existe.
+**Qué salió:**  Funcionó a la primera.
+
+
+## Prompt 2
+
+**Modelo:** Sonnet 5.5
+**Herramienta:** Claude Code
+
+```
+Añade a la clase ResultadoBusqueda, en ../blog-ai/app/esquemas.py, un campo que indique cuántos fragmentos del artículo coincidieron con la búsqueda;
+modificar solo ese archivo;
+usar la herramienta de edición de archivos (Edit), nunca un script.
+```
+
+**Qué salió:**  Funcionó a la primera y aplicó la regla de blog-ai (en español). Después comprobé que no cargó el CLAUDE.md de blog-ai, el español fue por imitar el código. No pidió permiso porque la sesión estaba en modo auto, aun así usó Edit dado que se lo indiqué explicito.
+
+
+## Prompt 3
+
+**Modelo:** Sonnet 5.5
+**Herramienta:** Claude Code
+
+```
+Responde estas preguntas por separado:
+1- ¿qué archivos CLAUDE.md se cargaron al iniciar la sesión?, cita la regla de cada uno.
+2- ¿qué skills tienes disponibles?
+3- ¿qué nombre le diste al campo y por qué?.
+```
+
+**Qué salió:**  Cargó 3: /home/felipe/.claude/CLAUDE.md (GLOBAL), /home/felipe/blog/CLAUDE.md (carpeta con los 3 repos) y /home/felipe/blog/blog-api/CLAUDE.md (donde se inició la sesión)
+
