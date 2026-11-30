@@ -1,0 +1,2 @@
+Dejé la regla en un AGENTS.md dentro de blog-api y pedí una ruta nueva en blog-ai consumida desde blog-api; el agente la cumplió en los dos lados (comentario `retorno vacío:` encima de cada función nueva).
+Dejó de funcionar al repetir el mismo tipo de encargo abriendo la sesión desde blog-ai: las funciones nuevas de esa pasada (`eco`) salieron sin el comentario, y lo comprobé buscando `retorno vacío:` en los archivos tocados.

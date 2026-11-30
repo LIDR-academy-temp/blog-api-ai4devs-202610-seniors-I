@@ -16,20 +16,42 @@ distinto, y sin este archivo no se distinguen.
 - Incluye también los que **no funcionaron**. Suelen ser los más útiles de leer.
 - `Modelo` y `Herramienta` en todos. Si cambiaste de una a otra a mitad, se nota aquí.
 
-Borra el ejemplo de abajo cuando escribas el primero.
-
 ---
 
 ## Prompt 1
 
-**Modelo:** Opus 1M xHigh
-**Herramienta:** Claude Code
+**Modelo:** Composer
+**Herramienta:** Cursor
 
 ```
-Este es el ejemplo. Bórralo.
-
-El prompt va aquí dentro, entero y con sus saltos de línea,
-para que se sepa dónde empieza y dónde acaba.
+necesito una regla de proyecto que valga igual en blog-api (typescript) y en blog-ai (python). una sola, y que se pueda comprobar mirando el codigo: si esta o no esta, sin interpretaciones. propommela corta y dejala escrita en un AGENTS.md en blog-api
 ```
 
-**Qué salió:** (opcional, una línea) funcionó a la primera / tuve que insistir / me inventó una ruta que no existe.
+**Qué salió:** me propuso lo del comentario `retorno vacío:` y creó el AGENTS.md. ok.
+
+## Prompt 2
+
+**Modelo:** Composer
+**Herramienta:** Cursor
+
+```
+estoy trabajando desde blog-api. lee el AGENTS.md y hazme esto respetando la regla:
+
+- en blog-ai una ruta GET /resumen-indice que devuelva cuantos posts y fragmentos hay en el indice
+- en blog-api consume esa ruta (cliente + controlador + ruta) y la expone tambien
+
+no te pases tocando cosas raras, solo eso
+```
+
+**Qué salió:** lo hizo y en las funciones nuevas puso el comentario de la regla. lo miré a propósito.
+
+## Prompt 3
+
+**Modelo:** Composer
+**Herramienta:** Cursor
+
+```
+ahora abro la sesion desde blog-ai (este repo). misma idea de antes: añade una ruta GET /eco/{texto} que devuelva el texto, y en blog-api un endpoint que la consuma. aplica las reglas del proyecto
+```
+
+**Qué salió:** la ruta salió, pero las funciones nuevas NO llevan el `retorno vacío:`. lo comprobé buscando esa cadena en main.py y en blog_ai_service.ts / busqueda_controller.ts: en resumen-indice sí está, en eco no.
