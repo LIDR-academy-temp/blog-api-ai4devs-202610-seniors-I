@@ -1,0 +1,3 @@
+1. El agente indicó que únicamente cargó los archivos CLAUDE.md de los directorios blog/ y blog-api/. También confirmó que tenía disponibles las skills marcador-blog-api. Finalmente, explicó que denominó el campo fragmentos_coincidentes porque consultó por iniciativa propia las reglas de blog-ai, aunque estas no se habían cargado durante la inicialización.
+
+2. El archivo marcador-blog-api.txt registró un timestamp blog-ai/app/esquemas.py.
