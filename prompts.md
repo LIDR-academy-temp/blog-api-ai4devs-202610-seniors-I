@@ -22,14 +22,31 @@ Borra el ejemplo de abajo cuando escribas el primero.
 
 ## Prompt 1
 
-**Modelo:** Opus 1M xHigh
+**Modelo:** Claude Sonnet 5.5
 **Herramienta:** Claude Code
 
 ```
-Este es el ejemplo. Bórralo.
+Crea estas tres piezas en este repositorio (blog-api) y en ../blog-ai, sin cambiar nada más.
 
-El prompt va aquí dentro, entero y con sus saltos de línea,
-para que se sepa dónde empieza y dónde acaba.
+1. Un CLAUDE.md en la raíz de cada uno, con una sola regla propia:
+   - blog-api: este repositorio es el dueño del contenido y todo archivo nuevo debe empezar con un comentario que lo indique.
+   - blog-ai: los nombres de los campos del contrato público se escriben en español, nunca en inglés.
+
+2. Un hook PostToolUse para las herramientas Write y Edit que añada una línea a MARCADORES-<nombre-del-repo>.txt en la raíz de su propio repositorio, con la fecha, la herramienta usada y la ruta del archivo modificado. Usa rutas absolutas, porque el hook tendrá que registrar cambios en archivos que estén fuera de su repositorio.
+
+3. Una skill sencilla llamada marcador-<nombre-del-repo>, cuya descripción diga a qué repositorio pertenece.
 ```
 
-**Qué salió:** (opcional, una línea) funcionó a la primera / tuve que insistir / me inventó una ruta que no existe.
+## Prompt 2
+
+**Modelo:** Claude Sonnet 5.5
+**Herramienta:** Claude Code
+
+```
+Añade a la clase ResultadoBusqueda, en ../blog-ai/app/esquemas.py, un campo que indique cuántos fragmentos del artículo han coincidido con la búsqueda. Modifica solo ese archivo y usa la herramienta de edición de archivos, nunca un script.
+
+Cuando termines, responde por separado:
+1. Qué archivos CLAUDE.md se cargaron al iniciar la sesión, citando la regla de cada uno.
+2. Qué skills tienes disponibles.
+3. Qué nombre has dado al campo y por qué.
+```
