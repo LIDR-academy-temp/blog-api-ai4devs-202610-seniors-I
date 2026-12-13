@@ -1,0 +1,3 @@
+1. Para que la regla se cumpliera la dejé escrita en el `AGENTS.md` de `blog-api`: cada repo fija la versión de su runtime (`.nvmrc` con Node 22 en los repos Node y `.python-version` con Python 3.13 en `blog-ai`), y el agente la comprueba antes de instalar dependencias, arrancar el servicio o ejecutar tests, creando el archivo y cambiando de versión si falta. 
+
+2. Dejó de funcionar al abrir una sesión nueva desde `blog-ai` y lanzar `node ace test` con el Node por defecto del equipo: como la regla vive solo en el `AGENTS.md` de `blog-api`, el agente no la leyó, no creó `.nvmrc` ni cambió de versión, y lo comprobé porque el error de versión apareció en la propia ejecución y el agente solo lo detectó entonces.

@@ -16,20 +16,54 @@ distinto, y sin este archivo no se distinguen.
 - Incluye también los que **no funcionaron**. Suelen ser los más útiles de leer.
 - `Modelo` y `Herramienta` en todos. Si cambiaste de una a otra a mitad, se nota aquí.
 
-Borra el ejemplo de abajo cuando escribas el primero.
-
 ---
 
 ## Prompt 1
 
-**Modelo:** Opus 1M xHigh
-**Herramienta:** Claude Code
+**Modelo:** DeepSeek V4.1 Flash Free
+**Herramienta:** OpenCode
 
 ```
-Este es el ejemplo. Bórralo.
-
-El prompt va aquí dentro, entero y con sus saltos de línea,
-para que se sepa dónde empieza y dónde acaba.
+me gustaria agregar una regla de proceso que verifique la version de node >=22 y python 3.13 al ejecutar un make check. Donde deberia agregar la regla?
 ```
 
-**Qué salió:** (opcional, una línea) funcionó a la primera / tuve que insistir / me inventó una ruta que no existe.
+**Qué salió:** me dijo dónde ponerla (`Makefile` → `check:`), pero no la implementó.
+
+---
+
+## Prompt 2
+
+**Modelo:** DeepSeek V4.1 Flash Free
+**Herramienta:** OpenCode
+
+```
+agregemos la siguiente regla en el archivo de Agents.md, que revise si existe el archivo .nvmrc y si no existe lo cree con la version de node 22
+```
+
+**Qué salió:** creé `AGENTS.md` en `blog-api` con la regla del `.nvmrc`.
+
+---
+
+## Prompt 3
+
+**Modelo:** DeepSeek V4.1 Flash Free
+**Herramienta:** OpenCode
+
+```
+solo creame una regla y que sea en este proyecto de blog-api
+```
+
+**Qué salió:** dejé una sola regla, en `blog-api`, sin tocar los otros repos.
+
+---
+
+## Prompt 4
+
+**Modelo:** DeepSeek V4.1 Flash Free
+**Herramienta:** OpenCode
+
+```
+(desde blog-ai) por favor intenta correr node ace test del repo blog-api
+```
+
+**Qué salió:** la regla no se aplicó porque el `AGENTS.md` vive en `blog-api`: no se creó `.nvmrc` ni se cambió de versión, y `node ace test` falló por el Node por defecto; el agente detectó el error al ejecutar.
