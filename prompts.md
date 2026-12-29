@@ -1,35 +1,49 @@
-# Prompts
-
-Aquí van **todos los prompts que lanzaste** para hacer el ejercicio, en el orden en que los
-lanzaste, con el modelo y la herramienta de cada uno.
-
-Esto no es papeleo. Lo que se revisa es **cómo pediste las cosas**, no solo lo que salió: un
-resultado flojo con un prompt bueno y un resultado flojo con un prompt vago necesitan feedback
-distinto, y sin este archivo no se distinguen.
-
-## Cómo rellenarlo
-
-- Un apartado `## Prompt N` por cada prompt.
-- **Pega el prompt tal cual lo lanzaste**, dentro del bloque de código, aunque ocupe diez líneas
-  y aunque tenga faltas. No lo reescribas para que quede bien: el que arreglaste mentalmente
-  después no es el que lanzaste.
-- Incluye también los que **no funcionaron**. Suelen ser los más útiles de leer.
-- `Modelo` y `Herramienta` en todos. Si cambiaste de una a otra a mitad, se nota aquí.
-
-Borra el ejemplo de abajo cuando escribas el primero.
-
----
-
 ## Prompt 1
 
-**Modelo:** Opus 1M xHigh
-**Herramienta:** Claude Code
+**Modelo:** Opus 5.6 (Medium effort)
+**Herramienta:** Claude Code 2.1.358
+**Directorio inicial:** blog-api
+**Comando:** `claude --add-dir ../blog-ai`
 
 ```
-Este es el ejemplo. Bórralo.
+Implementa una funcionalidad de estadísticas de indexación que involucre los repositorios hermanos blog-api y blog-ai.
 
-El prompt va aquí dentro, entero y con sus saltos de línea,
-para que se sepa dónde empieza y dónde acaba.
+Requisitos:
+
+- En blog-ai, crea un endpoint GET /estadisticas-indexacion que devuelva el número de publicaciones indexadas y el número de fragmentos indexados.
+- Reutiliza la lógica existente para obtener estos datos.
+- En blog-api, crea un endpoint GET /estadisticas-indexacion que consuma el nuevo endpoint de blog-ai, respetando las convenciones existentes del proyecto.
+- Mantén actualizado el contrato OpenAPI entre ambos repositorios.
+- Respeta las instrucciones de desarrollo aplicables.
+- No modifiques blog-web.
+- No instales ni actualices dependencias.
+- No hagas commits ni push.
+- Al finalizar, indica los archivos modificados y las verificaciones realizadas.
 ```
 
-**Qué salió:** (opcional, una línea) funcionó a la primera / tuve que insistir / me inventó una ruta que no existe.
+**Qué salió:** Implementó la funcionalidad en ambos repositorios y actualizó el contrato OpenAPI, pero omitió la regla CONTRATO en el callback de test.group(), con un cumplimiento de 13/14 funciones nuevas; pasaron las cuatro pruebas nuevas y 24/25 pruebas totales, persistiendo un fallo preexistente de AdonisJS Ace.
+
+## Prompt 2
+
+**Modelo:** Opus 5.6 (Medium effort)
+**Herramienta:** Claude Code 2.1.358
+**Directorio inicial:** blog-ai
+**Comando:** `claude --add-dir ../blog-api`
+
+```
+Implementa una funcionalidad de estadísticas de indexación que involucre los repositorios hermanos blog-api y blog-ai.
+
+Requisitos:
+
+- En blog-ai, crea un endpoint GET /estadisticas-indexacion que devuelva el número de publicaciones indexadas y el número de fragmentos indexados.
+- Reutiliza la lógica existente para obtener estos datos.
+- En blog-api, crea un endpoint GET /estadisticas-indexacion que consuma el nuevo endpoint de blog-ai, respetando las convenciones existentes del proyecto.
+- Mantén actualizado el contrato OpenAPI entre ambos repositorios.
+- Respeta las instrucciones de desarrollo aplicables.
+- No modifiques blog-web.
+- No instales ni actualices dependencias.
+- No hagas commits ni push.
+- Al finalizar, indica los archivos modificados y las verificaciones realizadas.
+```
+
+**Qué salió:** Identificó la regla de blog-api/CLAUDE.md desde blog-ai e implementó la funcionalidad en ambos repositorios, pero volvió a omitir el comentario CONTRATO en el callback de test.group(), con un cumplimiento de 11/12 funciones nuevas; pasaron las tres pruebas nuevas y 23/24 pruebas totales, persistiendo el mismo fallo preexistente.

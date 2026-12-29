@@ -1,0 +1,3 @@
+Definí en `blog-api/CLAUDE.md` una regla que exige documentar con un comentario `CONTRATO:` el comportamiento de cada función nueva cuando no encuentra resultados, y ejecuté la misma tarea transversal con Claude Code desde ambos repositorios utilizando `--add-dir` para dar acceso al repositorio hermano.
+
+En ambas ejecuciones el agente aplicó la regla en los dos repositorios, pero omitió el comentario requerido en el callback de `test.group()` del archivo `tests/functional/estadisticas_indexacion.spec.ts`, como comprobé mediante la revisión manual de las funciones nuevas, obteniendo un cumplimiento de 13/14 al iniciar desde `blog-api` y de 11/12 al iniciar desde `blog-ai`.
